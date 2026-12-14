@@ -1,48 +1,140 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import 'tailwindcss';
 
+:root {
+  color-scheme: dark;
+
+  /* Primer Dark Default — Canvas & Surfaces */
+  --bgColor-default: #0d1117;
+  --bgColor-muted: #161b22;
+  --bgColor-inset: #010409;
+  --bgColor-overlay: #1c2128;
+  --bgColor-neutral-muted: rgba(110, 118, 129, 0.2);
+  --bgColor-neutral-subtle: rgba(110, 118, 129, 0.1);
+
+  /* Primer Dark Default — Borders */
+  --borderColor-default: #30363d;
+  --borderColor-muted: #21262d;
+  --borderColor-subtle: rgba(240, 246, 252, 0.1);
+  --borderColor-accent-emphasis: #1f6feb;
+
+  /* Primer Dark Default — Foreground / Text */
+  --fgColor-default: #e6edf3;
+  --fgColor-muted: #8b949e;
+  --fgColor-subtle: #6e7681;
+  --fgColor-onEmphasis: #ffffff;
+
+  /* Primer Dark Default — Accents & Semantic */
+  --fgColor-accent: #58a6ff;
+  --bgColor-accent-emphasis: #1f6feb;
+  --bgColor-accent-muted: rgba(56, 139, 253, 0.15);
+  --borderColor-accent-muted: rgba(56, 139, 253, 0.4);
+
+  --fgColor-success: #3fb950;
+  --bgColor-success-emphasis: #238636;
+  --bgColor-success-emphasis-hover: #2ea043;
+  --bgColor-success-muted: rgba(46, 160, 67, 0.15);
+  --borderColor-success-muted: rgba(63, 185, 80, 0.4);
+
+  /* Primer Dark Default — Controls / Buttons */
+  --control-bgColor-rest: #21262d;
+  --control-bgColor-hover: #30363d;
+  --control-bgColor-active: #282e33;
+  --control-borderColor-rest: rgba(240, 246, 252, 0.12);
+  --control-borderColor-hover: #8b949e;
+
+  /* Primer Dark Default — Focus */
+  --focus-outlineColor: #58a6ff;
+}
+
 @theme inline {
-  --color-background: #0c0c0e;
-  --color-foreground: #f0f0f0;
-  --color-card: #111114;
-  --color-card-border: #1e1e24;
-  --color-muted: #6b6b7a;
-  --color-accent: #04D4E6;
-  --color-accent-light: #8487d9;
-  --color-surface: #16161c;
+  --color-canvas-default: var(--bgColor-default);
+  --color-canvas-subtle: var(--bgColor-muted);
+  --color-canvas-inset: var(--bgColor-inset);
+  --color-canvas-overlay: var(--bgColor-overlay);
+  --color-neutral-muted: var(--bgColor-neutral-muted);
+  --color-neutral-subtle: var(--bgColor-neutral-subtle);
+
+  --color-border-default: var(--borderColor-default);
+  --color-border-muted: var(--borderColor-muted);
+  --color-border-subtle: var(--borderColor-subtle);
+  --color-border-accent: var(--borderColor-accent-emphasis);
+
+  --color-fg-default: var(--fgColor-default);
+  --color-fg-muted: var(--fgColor-muted);
+  --color-fg-subtle: var(--fgColor-subtle);
+  --color-fg-on-emphasis: var(--fgColor-onEmphasis);
+
+  --color-accent-fg: var(--fgColor-accent);
+  --color-accent-emphasis: var(--bgColor-accent-emphasis);
+  --color-accent-muted: var(--bgColor-accent-muted);
+  --color-accent-border: var(--borderColor-accent-muted);
+
+  --color-success-fg: var(--fgColor-success);
+  --color-success-emphasis: var(--bgColor-success-emphasis);
+  --color-success-emphasis-hover: var(--bgColor-success-emphasis-hover);
+  --color-success-muted: var(--bgColor-success-muted);
+  --color-success-border: var(--borderColor-success-muted);
+
+  --color-btn-bg: var(--control-bgColor-rest);
+  --color-btn-hover: var(--control-bgColor-hover);
+  --color-btn-active: var(--control-bgColor-active);
+  --color-btn-border: var(--control-borderColor-rest);
+  --color-btn-hover-border: var(--control-borderColor-hover);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 'Inter', Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bgColor-default);
+    color: var(--fgColor-default);
+    font-family: var(--font-sans);
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  body {
+    background-color: var(--bgColor-default);
+    color: var(--fgColor-default);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+  }
 
-body {
-  background-color: #0c0c0e;
-  color: #f0f0f0;
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--focus-outlineColor);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  section[id] {
+    scroll-margin-top: 72px;
+  }
 }
 
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 8px;
+  height: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--bgColor-default);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #2a2a35;
-  border-radius: 2px;
+  background: var(--borderColor-default);
+  border-radius: 9999px;
+  border: 2px solid var(--bgColor-default);
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a48;
+  background: var(--fgColor-subtle);
 }
 
 .mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
 }
