@@ -53,7 +53,7 @@ export function Hero() {
           </div>
 
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-fg-muted sm:text-base">
-            2º semestre. Buscando minha primeira oportunidade em desenvolvimento.
+            2º semestre. Buscando meu primeiro estágio em desenvolvimento.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-fg-muted sm:text-sm">
@@ -77,7 +77,7 @@ export function Hero() {
             </a>
 
             <a
-              href="curriculo-renan.pdf"
+              href="curriculo-renanfz.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-md border border-btn-border bg-btn-bg px-4 py-2 text-sm font-medium text-fg-default no-underline transition-colors hover:border-btn-hover-border hover:bg-btn-hover"

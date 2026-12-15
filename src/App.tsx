@@ -17,6 +17,18 @@ const NAV_LINKS = [
 
 const PROJECTS: Project[] = [
   {
+    name: 'Veilig',
+    subtitle: 'Agendamento de Revisão de Motos',
+    description:
+      'Sistema web para concessionárias gerenciarem agendamentos de revisão de motos. Permite criar, consultar e alterar o status das reservas, com identificação anônima por sessão (sessionId), dispensando cadastro e login. O banco de dados impede reservas duplicadas no mesmo horário, mesmo diante de requisições simultâneas.',
+    tech: ['Node.js', 'Fastify', 'Prisma', 'PostgreSQL', 'React', 'TypeScript', 'Tailwind CSS'],
+    image: 'card-veilig-2.jpeg',
+    imageAlt: 'Preview do projeto Veilig — Agendamento de Revisão de Motos',
+    liveUrl: 'https://veilig-1.onrender.com/',
+    githubUrl: 'https://github.com/renanfz/veilig',
+    featured: true,
+  },
+  {
     name: 'Rota B',
     subtitle: 'Controle de Entregas',
     description:
@@ -27,7 +39,7 @@ const PROJECTS: Project[] = [
     liveUrl: 'https://renanfz.github.io/rotab-deliverys/',
     githubUrl: 'https://github.com/renanfz/deliverys',
     featured: true,
-  },
+  }
 ]
 
 export default function App() {
