@@ -22,40 +22,28 @@ const PROJECTS: Project[] = [
     description:
       'Aplicação para acompanhamento de rotas e entregas, permitindo visualizar destinos e acompanhar o andamento das entregas.',
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'API'],
-    liveUrl: '#',
-    githubUrl: '#',
+    image: 'card-rotab2.png',
+    imageAlt: 'Preview do projeto Rota B — Controle de Entregas',
+    liveUrl: 'https://renanfz.github.io/rotab-deliverys/',
+    githubUrl: 'https://github.com/renanfz/deliverys',
     featured: true,
   },
 ]
-
-const responsiveStyles = `
-  @media (max-width: 768px) {
-    .hidden-mobile { display: none !important; }
-    .show-mobile { display: flex !important; }
-    .about-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
-  }
-  @media (min-width: 769px) {
-    .show-mobile { display: none !important; }
-  }
-`
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <>
-      <style>{responsiveStyles}</style>
-      <div style={{ backgroundColor: '#0c0c0e', minHeight: '100vh' }}>
-        <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} links={NAV_LINKS} />
-        <main>
-          <Hero />
-          <Projects projects={PROJECTS} />
-          <About />
-          <Stack />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-    </>
+    <div className="min-h-screen bg-canvas-default text-fg-default antialiased selection:bg-accent-muted selection:text-fg-default">
+      <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} links={NAV_LINKS} />
+      <main>
+        <Hero />
+        <Projects projects={PROJECTS} />
+        <About />
+        <Stack />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   )
 }

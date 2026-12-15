@@ -1,217 +1,120 @@
-import { ExternalLink, GithubIcon } from './Icons'
+import { ExternalLink, GithubIcon, RepoIcon } from './Icons'
 import { SectionLabel } from './SectionLabel'
 
 export type Project = {
-     name: string
-     subtitle: string
-     description: string
-     tech: string[]
-     liveUrl: string
-     githubUrl: string
-     featured: boolean
+  name: string
+  subtitle: string
+  description: string
+  tech: string[]
+  image: string
+  imageAlt: string
+  liveUrl: string
+  githubUrl: string
+  featured: boolean
 }
 
-function Tag({ label }: { label: string }) {
-     return (
-          <span
-               className="mono inline-block text-xs px-2.5 py-1 rounded border"
-               style={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: '11px',
-                    color: '#9090a8',
-                    borderColor: '#1e1e28',
-                    backgroundColor: '#111116',
-                    letterSpacing: '0.02em',
-               }}
-          >
-               {label}
-          </span>
-     )
+function TopicTag({ label }: { label: string }) {
+  return (
+    <span className="inline-flex items-center rounded-full border border-accent-border bg-accent-muted px-2.5 py-0.5 font-mono text-xs font-medium text-accent-fg">
+      {label}
+    </span>
+  )
 }
 
 function ProjectCard({ project }: { project: Project }) {
-     return (
-          <div
-               style={{/* #1a1a22 */
-                    border: '1px solid #3a3a50',
-                    borderRadius: '10px',
-                    backgroundColor: '#0f0f13',
-                    overflow: 'hidden',
-                    maxWidth: '400px',
+  return (
+    <article className="flex flex-col overflow-hidden rounded-md border border-border-default bg-canvas-subtle transition-colors hover:border-fg-subtle">
+      <div className="aspect-[16/10] w-full overflow-hidden border-b border-border-muted bg-canvas-inset">
+        <img
+          src={project.image}
+          alt={project.imageAlt}
+          className="h-full w-full object-cover object-top"
+        />
+      </div>
 
-               }}
-          >
-               <div
-                    style={{
-                         height: '235px',
-                         backgroundColor: 'white',
-                         borderBottom: '1px solid #1a1a22',
-                         position: 'relative',
-                         overflow: 'hidden'
-                    }}
-               >
-                    <img
-                         src="card-rotab2.png"
-                         alt="Preview do projeto Rotab Deliverys"
-                         style={{
-                              display: 'block',
-                              width: '100%',
-                              height: 'auto', // Permite que a altura mude proporcionalmente
-                              maxWidth: '400px', // Substitua pelo tamanho real da imagem em pixels
-                              objectFit: 'cover',
-                              objectPosition: 'center top',
-                         }}
-
-                    />
-               </div>
-
-               <div style={{ padding: '28px 32px' }}>
-                    <div style={{ marginBottom: '16px' }}>
-                         <h3
-                              style={{
-                                   fontSize: '20px',
-                                   fontWeight: 600,
-                                   color: '#f0f0f0',
-                                   letterSpacing: '-0.01em',
-                                   marginBottom: '4px',
-                              }}
-                         >
-                              {project.name}
-                         </h3>
-                         <p
-                              style={{
-                                   fontSize: '13px',
-                                   color: '#3fbca6',
-                                   fontFamily: "'JetBrains Mono', monospace",
-                                   letterSpacing: '0.04em',
-                              }}
-                         >
-                              {project.subtitle}
-                         </p>
-                    </div>
-
-                    <p
-                         style={{
-                              fontSize: '14px',
-                              lineHeight: 1.65,
-                              color: '#6b6b7a',
-                              marginBottom: '20px',
-                              maxWidth: '480px',
-                         }}
-                    >
-                         {project.description}
-                    </p>
-
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '24px' }}>
-                         {project.tech.map((t) => (
-                              <Tag key={t} label={t} />
-                         ))}
-                    </div>
-
-                    <div style={{ display: 'flex', gap: '10px' }}>
-                         <a
-                              href={'https://renanfz.github.io/rotab-deliverys/'}
-                              style={{
-                                   display: 'inline-flex',
-                                   alignItems: 'center',
-                                   gap: '6px',
-                                   padding: '8px 16px',
-                                   backgroundColor: '#f0f0f0',
-                                   color: '#0c0c0e',
-                                   fontSize: '13px',
-                                   fontWeight: 500,
-                                   borderRadius: '5px',
-                                   textDecoration: 'none',
-                                   transition: 'background-color 0.15s',
-                              }}
-                              onMouseEnter={(e) => {
-                                   ; (e.currentTarget as HTMLElement).style.backgroundColor = '#d8d8e0'
-                              }}
-                              onMouseLeave={(e) => {
-                                   ; (e.currentTarget as HTMLElement).style.backgroundColor = '#f0f0f0'
-                              }}
-                         >
-                              Ver projeto
-                              <ExternalLink size={12} />
-                         </a>
-                         <a
-                              href={'https://github.com/renanfz/deliverys.git'}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              style={{
-                                   display: 'inline-flex',
-                                   alignItems: 'center',
-                                   gap: '6px',
-                                   padding: '8px 16px',
-                                   backgroundColor: 'transparent',
-                                   color: '#9090a8',
-                                   fontSize: '13px',
-                                   fontWeight: 400,
-                                   borderRadius: '5px',
-                                   border: '1px solid #1e1e28',
-                                   textDecoration: 'none',
-                                   transition: 'all 0.15s',
-                              }}
-                              onMouseEnter={(e) => {
-                                   const el = e.currentTarget as HTMLElement
-                                   el.style.borderColor = '#3a3a50'
-                                   el.style.color = '#f0f0f0'
-                              }}
-                              onMouseLeave={(e) => {
-                                   const el = e.currentTarget as HTMLElement
-                                   el.style.borderColor = '#1e1e28'
-                                   el.style.color = '#9090a8'
-                              }}
-                         >
-                              <GithubIcon size={13} />
-                              GitHub
-                         </a>
-                    </div>
-               </div>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 text-fg-muted">
+              <RepoIcon size={16} />
+              <h3 className="truncate text-base font-semibold text-fg-default">
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent-fg no-underline hover:underline"
+                >
+                  {project.name}
+                </a>
+              </h3>
+            </div>
+            <p className="mt-1 font-mono text-xs text-fg-muted">
+              {project.subtitle}
+            </p>
           </div>
-     )
+
+          <span className="shrink-0 rounded-full border border-border-default px-2 py-0.5 font-mono text-[11px] font-medium text-fg-muted">
+            Public
+          </span>
+        </div>
+
+        <p className="mt-4 flex-1 text-sm leading-relaxed text-fg-muted">
+          {project.description}
+        </p>
+
+        <div className="mt-5 flex flex-wrap gap-1.5">
+          {project.tech.map((t) => (
+            <TopicTag key={t} label={t} />
+          ))}
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-2.5 border-t border-border-muted pt-4">
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-success-emphasis px-3.5 py-1.5 text-xs font-medium text-fg-on-emphasis no-underline transition-colors hover:bg-success-emphasis-hover sm:text-sm"
+          >
+            Ver projeto
+            <ExternalLink size={13} />
+          </a>
+
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-md border border-btn-border bg-btn-bg px-3.5 py-1.5 text-xs font-medium text-fg-default no-underline transition-colors hover:border-btn-hover-border hover:bg-btn-hover sm:text-sm"
+          >
+            <GithubIcon size={14} />
+            GitHub
+          </a>
+        </div>
+      </div>
+    </article>
+  )
 }
 
 export function Projects({ projects }: { projects: Project[] }) {
-     return (
-          <section
-               id="projetos"
-               style={{
-                    padding: '90px 25px',
-                    maxWidth: '1080px',
-                    margin: '0 auto',
-                    paddingLeft: '24px',
-                    paddingRight: '24px',
-               }}
-          >
-               <SectionLabel>Projetos</SectionLabel>
-               <h2
-                    style={{
-                         fontSize: 'clamp(28px, 4vw, 44px)',
-                         fontWeight: 600,
-                         letterSpacing: '-0.02em',
-                         color: '#f0f0f0',
-                         marginBottom: '12px',
-                    }}
-               >
-                    O que tenho construído
-               </h2>
-               <p
-                    style={{
-                         fontSize: '15px',
-                         color: '#6b6b7a',
-                         marginBottom: '56px',
-                         maxWidth: '480px',
-                    }}
-               >
-                    Projetos pessoais de desenvolvimento
-               </p>
+  return (
+    <section id="projetos" className="py-16 sm:py-20">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <SectionLabel>Projetos</SectionLabel>
 
-               <div style={{ display: 'grid', gap: '24px' }}>
-                    {projects.map((project) => (
-                         <ProjectCard key={project.name} project={project} />
-                    ))}
-               </div>
-          </section>
-     )
+        <div className="mb-8 flex flex-col gap-2">
+          <h2 className="text-2xl font-semibold tracking-tight text-fg-default sm:text-3xl">
+            O que tenho construído
+          </h2>
+          <p className="max-w-lg text-sm text-fg-muted sm:text-base">
+            Projetos pessoais de desenvolvimento
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {projects.map((project) => (
+            <ProjectCard key={project.name} project={project} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }

@@ -1,126 +1,82 @@
-import { GithubIcon, LinkedinIcon, MailIcon } from './Icons'
+import { ExternalLink, GithubIcon, LinkedinIcon, MailIcon } from './Icons'
 import { SectionLabel } from './SectionLabel'
 
 function ContactLink({
-     href,
-     icon,
-     label,
-     detail,
+  href,
+  icon,
+  label,
+  detail,
 }: {
-     href: string
-     icon: React.ReactNode
-     label: string
-     detail: string
+  href: string
+  icon: React.ReactNode
+  label: string
+  detail: string
 }) {
-     return (
-          <a
-               href={href}
-               target={href.startsWith('mailto') ? undefined : '_blank'}
-               rel="noopener noreferrer"
-               style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '14px',
-                    padding: '14px 18px',
-                    border: '1px solid #1a1a22',
-                    borderRadius: '8px',
-                    textDecoration: 'none',
-                    transition: 'all 0.15s',
-                    backgroundColor: 'transparent',
-               }}
-               onMouseEnter={(e) => {
-                    const el = e.currentTarget as HTMLElement
-                    el.style.borderColor = '#2e2e40'
-                    el.style.backgroundColor = '#0f0f15'
-               }}
-               onMouseLeave={(e) => {
-                    const el = e.currentTarget as HTMLElement
-                    el.style.borderColor = '#1a1a22'
-                    el.style.backgroundColor = 'transparent'
-               }}
-          >
-               <span style={{ color: '3fbca6', display: 'flex' }}>{icon}</span>
-               <div>
-                    <p style={{ fontSize: '13px', fontWeight: 500, color: '#d0d0e0', marginBottom: '2px' }}>
-                         {label}
-                    </p>
-                    <p
-                         style={{
-                              fontSize: '13px',
-                              color: '#5a5a70',
-                              fontFamily: "'JetBrains Mono', monospace",
-                         }}
-                    >
-                         {detail}
-                    </p>
-               </div>
-          </a>
-     )
+  const isMailto = href.startsWith('mailto')
+
+  return (
+    <a
+      href={href}
+      target={isMailto ? undefined : '_blank'}
+      rel={isMailto ? undefined : 'noopener noreferrer'}
+      className="group flex items-center justify-between gap-4 px-4 py-3.5 no-underline transition-colors hover:bg-canvas-overlay"
+    >
+      <div className="flex min-w-0 items-center gap-3.5">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border-default bg-canvas-default text-fg-muted transition-colors group-hover:border-accent-border group-hover:text-accent-fg">
+          {icon}
+        </span>
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-fg-default transition-colors group-hover:text-accent-fg">
+            {label}
+          </p>
+          <p className="truncate font-mono text-xs text-fg-muted">{detail}</p>
+        </div>
+      </div>
+
+      <span className="shrink-0 text-fg-subtle transition-colors group-hover:text-fg-muted">
+        <ExternalLink size={14} />
+      </span>
+    </a>
+  )
 }
 
 export function Contact() {
-     return (
-          <section
-               id="contato"
-               style={{
-                    padding: '90px 0',
-                    borderTop: '1px solid #1a1a22',
-               }}
-          >
-               <div
-                    style={{
-                         maxWidth: '1080px',
-                         margin: '0 auto',
-                         padding: '0 24px',
-                    }}
-               >
-                    <SectionLabel>Contato</SectionLabel>
+  return (
+    <section
+      id="contato"
+      className="border-t border-border-muted py-16 sm:py-20"
+    >
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <SectionLabel>Contato</SectionLabel>
 
-                    <h2
-                         style={{
-                              fontSize: 'clamp(28px, 4vw, 52px)',
-                              fontWeight: 600,
-                              letterSpacing: '-0.025em',
-                              color: '#f0f0f0',
-                              marginBottom: '16px',
-                         }}
-                    >
-                         Vamos conversar?
-                    </h2>
-                    <p
-                         style={{
-                              fontSize: '15px',
-                              color: '#6b6b7a',
-                              marginBottom: '48px',
-                              maxWidth: '440px',
-                         }}
-                    >
-                         E-mail é o jeito mais rápido de falar comigo
-                    </p>
+        <h2 className="text-2xl font-semibold tracking-tight text-fg-default sm:text-3xl">
+          Vamos conversar?
+        </h2>
+        <p className="mt-2 mb-8 max-w-md text-sm text-fg-muted sm:text-base">
+          E-mail é o jeito mais rápido de falar comigo
+        </p>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '320px' }}>
-                         <ContactLink
-                              href="mailto:renanfsouza135@gmail.com"
-                              icon={<MailIcon size={15} />}
-                              label="E-mail"
-                              detail="renanfsouza135@gmail.com"
-                         />
-                         <ContactLink
-                              href="https://linkedin.com/in/renanfz"
-                              icon={<LinkedinIcon size={15} />}
-                              label="LinkedIn"
-                              detail="linkedin.com/in/renanfz"
-                         />
-                         <ContactLink
-                              href="https://github.com/renanfz"
-                              icon={<GithubIcon size={15} />}
-                              label="GitHub"
-                              detail="github.com/renanfz"
-                         />
-                    </div>
-               </div>
-          </section>
-     )
+        <div className="max-w-md divide-y divide-border-muted overflow-hidden rounded-md border border-border-default bg-canvas-subtle">
+          <ContactLink
+            href="mailto:renanfsouza135@gmail.com"
+            icon={<MailIcon size={16} />}
+            label="E-mail"
+            detail="renanfsouza135@gmail.com"
+          />
+          <ContactLink
+            href="https://linkedin.com/in/renanfz"
+            icon={<LinkedinIcon size={16} />}
+            label="LinkedIn"
+            detail="linkedin.com/in/renanfz"
+          />
+          <ContactLink
+            href="https://github.com/renanfz"
+            icon={<GithubIcon size={16} />}
+            label="GitHub"
+            detail="github.com/renanfz"
+          />
+        </div>
+      </div>
+    </section>
+  )
 }
-
-
